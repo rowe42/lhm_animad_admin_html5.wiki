@@ -81,4 +81,4 @@ Die Sprachen werden in einer üblichen [JSON Datei](https://github.com/xdoo/lhm_
       }
     }
 
-
+Auf oberster Ebene werden immer die Sprachen definiert. In diesem Fall sind die Deutsch und Englisch. Die Sprachen müssen immer über klein geschriebe Kürzel definiert werden. Welche Sprache zur Übersetzung verwendet wird, wird anhand des Elements `<nebula-language>` entschieden. 
