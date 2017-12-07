@@ -1,0 +1,84 @@
+# Allgemeines
+i18n wird in der Anwendung verwendet, um zwischen Sprachen umschalten zu können, aber auch um Inhalte, die häufig geändert werden von der Implementierung zu trennen. Dabei wird eine zentrale datei zur Verfügung gestellt, in der alle Inhalte in Form von key/value Paaren vorhanden sind.
+
+# Unterstützung von Google
+[PolymerElements](https://www.webcomponents.org/author/PolymerElements) selbst bieten keine i18n Unterstützung. Zwar wurde immer wieder angekündigt ein entsprechendes Element zu entwickeln, aber bis heute ist keines in der Sammlung vorhanden. Deshalb wurde auf eine Implementierung von [Nebula](https://www.webcomponents.org/element/arsnebula/nebula-i18n) ausgewichen. Diese bietet folgende Komponenten
+* **nebula-language** um die entsprechende Sprache zu erkennen und die unterstützen Sprachen eingrenzen zu können.
+* **nebula-resources** um die Übersetzungen zu laden.
+* **Nebula.PolyglotBehavior** um die Schlüssel im Text in die sprachabhängigen Werte umsetzen zu können. Hierbei wurde die i18n Bibliothek [polyglot.js](http://airbnb.io/polyglot.js/) von airbnb verwendet.
+
+# Umsetzung
+Die Implementierung von Nebula hat den Nachteil, dass die Elemente `<nebula-language>` und `<nebula-resources>` in das aktuelle Data Binding eingehängt sein müssen. Dadurch ist eine zentrale Übersetzung nicht möglich. Zudem müssen in jedem Custom Element die oben genannten Elemente vorhanden sein.
+
+Deshalb werden in der Anwendung zwar die Elemente `<nebula-language>` und `<nebula-resources>` an zentraler Stelle (im *-app Element) verwendet, nicht aber die Nebula.PolyglotBehavior. stattdessen wurde - ebenfalls auf Basis von polyglot.js - eine eigene [i18n Behavior](https://github.com/xdoo/lhm_animad_admin_html5/blob/master/src/behaviors/animad-i18n-behavior.html) implementiert. 
+
+## Einbinden der zentralen Elemente
+Grundvoraussetzung für die Verwendung der i18n Behavior sind die zwntralen Elemente `<nebula-language>` und `<nebula-resources>`. Ein guter Platz um diese beiden Elemente in die Anwendung einzubinden ist die `*-app` Komponente:
+
+    <link rel="import" href="../bower_components/nebula-i18n/nebula-i18n.html">
+    ...
+    <nebula-language
+            id="language"
+            supported='["en", "de"]'>
+    </nebula-language>
+    <nebula-resources
+            id="locales"
+            file="animad_locales"
+            path="/locales">
+    </nebula-resources>
+    ...
+
+Wichtig ist hierbei, dass die beiden IDs exakt so wie oben dargstellt übernommen werden. Die beiden Elemente werden von der Behavior über einen Query Selector in Verbindung mit der ID gesucht. Wird die ID verändert, so funktioniert die Suche nicht mehr:
+
+    document.querySelector('animad-app').shadowRoot.querySelector('#language');
+    document.querySelector('animad-app').shadowRoot.querySelector('#locales');
+
+### Language Element
+Das Sprach-Element ist wie oben beschrieben fertig konfiguriert. Wichtig ist, dass nur Sprachen angegeben werden, die tatsächlich auch in der Sprachdatei vorkommen. 
+
+### Resources Element
+Beim `<nebula-resources>` muss sowohl der Name der Sprachdatei, als auch der Pfad zur Datei angegeben werden. Über das Attribut 'file' wird der Name der Datei angegeben. Dieser kann mit `*.json`enden, muss er aber nicht. Der Pfad ist Attribut 'path' angegeben und wird immer relativ zur `index.html` gesehen.
+
+## Die Sprachdatei
+In der Sprachdatei werden die Übersetzungen zu den Schlüsseln vorgehalten. Die Datei wird vom Element `<nebula-resources>` in die Anwendung eingelesen. Wichtig ist, dass beim Bauen der Anwendung darauf geachtet wird, dass die Sprachdatei mit in das Deployment Paket übernommen wird. Dies kann in der Datei [polymer.json](https://github.com/xdoo/lhm_animad_admin_html5/blob/master/polymer.json) definiert werden:
+
+    ...
+    "sources": [
+      "src/**/*",
+      "images/**/*",
+      "locales/**/*",
+      "bower.json"
+    ],
+    ...
+
+### Aufbau der Sprachdatei
+Die Sprachen werden in einer üblichen [JSON Datei](https://github.com/xdoo/lhm_animad_admin_html5/blob/master/locales/animad_locales.json) hinterlegt. Namenskonvention ist hierbei `[Anwendungsname]_locales.json`. Die Datei ist immer wie folgt strukturiert:
+
+    {
+      "en": {
+        "view": {
+          "[name-der-view]": {
+            key/values
+          }
+        },
+        "[name-der-anwendung]": {
+          "[name-der-entität]": {
+            key/values
+          }
+        }
+      },
+      "de": {
+        "view": {
+          "[name-der-view]": {
+            key/values
+          }
+        },
+        "[name-der-anwendung]": {
+          "[name-der-entität]": {
+            key/values
+          }
+        }
+      }
+    }
+
+
