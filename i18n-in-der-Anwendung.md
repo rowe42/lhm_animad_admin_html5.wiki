@@ -123,6 +123,22 @@ Um die die i18n Funktionalität zu verwenden, muss die Komponente die *I18nBehav
 Aufgerufen wird die Übersetzung durch die "t" Methode. Dies kann in JavaScript oder über das Polymer Binding in HTML erfolgen.
 
 ### Verwendung in HTML
-Im `<template>` Element kann i18n an beliebiger Stelle verwendet werden. 
+Im `<template>` Element kann i18n an beliebiger Stelle verwendet werden. Hierzu muss die 't' Methode über das Polymer Databinding System aufgerufen werden:
 
+    ... 
+    <template>
+      ...
+      <paper-button class="send" on-tap="_sendForm" raised>
+            <iron-icon icon="animad-icons:send"></iron-icon>
+             [[t('button_save')]]
+      </paper-button>
+      ...
+    </template>
+    ...
  
+Der Aufruf wird immer in eckige Klammern gesetzt. Als Parameter wird der in der Datei "Locales" hinterlegte Schlüssel übergeben. Der Kontextpfad wird durch die I18n Behavior über die Properties `_domain` und `_entity` (siehe oben) ergänzt. 
+
+Komplexe Übersetzungen mit Platzhaltern sind in HTML nicht möglich, da sich die Bindings nicht schachteln lassen. Wenn man Texte definieren will, die zur Laufzeit mit Werten befüllt werden (z.B. "Wärter %{firstname} %{lastname} (ID: %{id})" wird zu "Wärter Hans Wurst (ID: 4711)"), dann muss man aus dem HTML Code eine entsprechende JavaScript Funktion aufrufen.
+
+### Verwendung in JavaScript
+TODO   
