@@ -81,4 +81,48 @@ Die Sprachen werden in einer üblichen [JSON Datei](https://github.com/xdoo/lhm_
       }
     }
 
-Auf oberster Ebene werden immer die Sprachen definiert. In diesem Fall sind die Deutsch und Englisch. Die Sprachen müssen immer über klein geschriebe Kürzel definiert werden. Welche Sprache zur Übersetzung verwendet wird, wird anhand des Elements `<nebula-language>` entschieden. 
+Auf oberster Ebene werden immer die Sprachen definiert. In diesem Fall sind dies Deutsch und Englisch. Die Sprachen müssen immer über klein geschriebe Kürzel definiert werden. Welche Sprache zur Übersetzung verwendet wird, wird anhand des Elements `<nebula-language>` entschieden.
+
+## Verwendung 
+Um die die i18n Funktionalität zu verwenden, muss die Komponente die *I18nBehavior importieren und als JavaScript Mixin einbinden. Dies passiert auf Ebene der Klasse. Damit die I18n Behavior alle Pfade auflösen kann, ist es notwendig, dass jede Komponente Properties implementiert, die den Domain- und die Entity-Namen speichern. Bei 'views' ist der Domain Wert immer 'view', das Property `_entity` wird immer mit dem Prefix des Dateinamens belegt. Wichtig ist, dass sich diese Struktur auch wieder in der Locales Datei wieder findet.
+
+    ...
+    <link rel="import" href="behaviors/animad-i18n-behavior.html">
+    ...
+    class AnimadEnclosuresView extends mix(Polymer.Element).with(AnimadI18nBehavior) {
+      ...
+      static get properties() {
+        return {
+          /*
+           * Das '_domain' property wird benötigt, um" den richtigen Pfad 
+           * zu den i18n Werten zu erzeugen. Es wird in jedem Element 
+           * benötigt, in dem die I18nBehavior verwendet wird. Im Falle 
+           * einer view ist der Wert IMMER 'view'.
+           */
+          _domain: {
+            type: String,
+            value: 'view'
+          },
+          /*
+           * Das '_entity' property wird benötigt, um den richtigen Pfad 
+           * zu den i18n Werten zu erzeugen. Es wird in jedem Element 
+           * benötigt, in dem die I18nBehavior verwendet wird. Im Falle 
+           * einer view ist der Wert immer der Präfix, der im Namen der view
+           * vor '*-view' steht. Bei animad-enclosures-view.html also 
+           * 'animad-enclosures'.
+           */
+          _entity: {
+            type: String,
+            value: 'animad-enclosures'
+          }
+        }
+      }
+    }
+    ...
+
+Aufgerufen wird die Übersetzung durch die "t" Methode. Dies kann in JavaScript oder über das Polymer Binding in HTML erfolgen.
+
+### Verwendung in HTML
+Im `<template>` Element kann i18n an beliebiger Stelle verwendet werden. 
+
+ 
