@@ -154,7 +154,7 @@ Deutlich mächtiger ist allerdings die Möglichkeit komplexe Ersetzungen in eine
       var name = 'data.' + this._entity + 's';
       var items = this.get(name);
       var item = items[index];
-      return this.t('relation_list', {id: item.id, name: item.name, cleaningTime: item.cleaningTime});
+      return this.t('relation_list', {id: item.id, firstname: item.firstname, lastname: item.lastname});
      } 
     ...
 
