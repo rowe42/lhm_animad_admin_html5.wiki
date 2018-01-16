@@ -141,4 +141,21 @@ Der Aufruf wird immer in eckige Klammern gesetzt. Als Parameter wird der in der 
 Komplexe Übersetzungen mit Platzhaltern sind in HTML nicht möglich, da sich die Bindings nicht schachteln lassen. Wenn man Texte definieren will, die zur Laufzeit mit Werten befüllt werden (z.B. "Wärter %{firstname} %{lastname} (ID: %{id})" wird zu "Wärter Hans Wurst (ID: 4711)"), dann muss man aus dem HTML Code eine entsprechende JavaScript Funktion aufrufen.
 
 ### Verwendung in JavaScript
-TODO   
+Durch das Mixin ist die oben verwendete 't' Methode natürlich auch in JavaScript nutzbar. Sie kann beispielsweise in dieser Form verwendet werden (hier wird dem Warning Toast ein internationalisierter Text übergeben):
+
+    ...
+    this._warningToast.text = this.t('form_validation');
+    ...
+
+Deutlich mächtiger ist allerdings die Möglichkeit komplexe Ersetzungen in einem Satz vornehmen zu können. So kann beispielsweise folgendes key/value Paar (hier deutsch) `"relation_list": "Wärter für das Gehege ist %{firstname} %{lastname} mit der ID %{id}."` durch folgenden Befehl internationalisiert werden:
+
+    ...
+    _format(index) {
+      var name = 'data.' + this._entity + 's';
+      var items = this.get(name);
+      var item = items[index];
+      return this.t('relation_list', {id: item.id, name: item.name, cleaningTime: item.cleaningTime});
+     } 
+    ...
+
+Ergebnis der Internationalisierung wäre folgender Satz: `Wärter für das Gehege ist Bernd Brot mit der ID 47112.`. Solche mehrfach Ersetzungen in einem Satz sind nur in JavaScript möglich, da sich die Bindings in HTML nicht schachteln lassen.    
