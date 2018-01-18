@@ -14,7 +14,7 @@ Deshalb werden in der Anwendung zwar die Elemente `<nebula-language>` und `<nebu
 
 ## Einbinden der zentralen Elemente
 Grundvoraussetzung für die Verwendung der i18n Behavior sind die zwntralen Elemente `<nebula-language>` und `<nebula-resources>`. Ein guter Platz um diese beiden Elemente in die Anwendung einzubinden ist die `*-app` Komponente:
-
+```html
     <link rel="import" href="../bower_components/nebula-i18n/nebula-i18n.html">
     ...
     <nebula-language
@@ -27,7 +27,7 @@ Grundvoraussetzung für die Verwendung der i18n Behavior sind die zwntralen Elem
             path="/locales">
     </nebula-resources>
     ...
-
+```
 Wichtig ist hierbei, dass die beiden IDs exakt so wie oben dargstellt übernommen werden. Die beiden Elemente werden von der Behavior über einen Query Selector in Verbindung mit der ID gesucht. Wird die ID verändert, so funktioniert die Suche nicht mehr:
 
     document.querySelector('animad-app').shadowRoot.querySelector('#language');
@@ -41,7 +41,7 @@ Beim `<nebula-resources>` muss sowohl der Name der Sprachdatei, als auch der Pfa
 
 ## Die Sprachdatei
 In der Sprachdatei werden die Übersetzungen zu den Schlüsseln vorgehalten. Die Datei wird vom Element `<nebula-resources>` in die Anwendung eingelesen. Wichtig ist, dass beim Bauen der Anwendung darauf geachtet wird, dass die Sprachdatei mit in das Deployment Paket übernommen wird. Dies kann in der Datei [polymer.json](https://github.com/xdoo/lhm_animad_admin_html5/blob/master/polymer.json) definiert werden:
-
+```json
     ...
     "sources": [
       "src/**/*",
@@ -50,10 +50,10 @@ In der Sprachdatei werden die Übersetzungen zu den Schlüsseln vorgehalten. Die
       "bower.json"
     ],
     ...
-
+```
 ### Aufbau der Sprachdatei
 Die Sprachen werden in einer üblichen [JSON Datei](https://github.com/xdoo/lhm_animad_admin_html5/blob/master/locales/animad_locales.json) hinterlegt. Namenskonvention ist hierbei `[Anwendungsname]_locales.json`. Die Datei ist immer wie folgt strukturiert:
-
+```json
     {
       "en": {
         "view": {
@@ -80,12 +80,12 @@ Die Sprachen werden in einer üblichen [JSON Datei](https://github.com/xdoo/lhm_
         }
       }
     }
-
+```
 Auf oberster Ebene werden immer die Sprachen definiert. In diesem Fall sind dies Deutsch und Englisch. Die Sprachen müssen immer über klein geschriebe Kürzel definiert werden. Welche Sprache zur Übersetzung verwendet wird, wird anhand des Elements `<nebula-language>` entschieden.
 
 ## Verwendung 
 Um die die i18n Funktionalität zu verwenden, muss die Komponente die *I18nBehavior importieren und als JavaScript Mixin einbinden. Dies passiert auf Ebene der Klasse. Damit die I18n Behavior alle Pfade auflösen kann, ist es notwendig, dass jede Komponente Properties implementiert, die den Domain- und die Entity-Namen speichern. Bei 'views' ist der Domain Wert immer 'view', das Property `_entity` wird immer mit dem Prefix des Dateinamens belegt. Wichtig ist, dass sich diese Struktur auch wieder in der Locales Datei wieder findet.
-
+```javascript
     ...
     <link rel="import" href="behaviors/animad-i18n-behavior.html">
     ...
@@ -119,12 +119,12 @@ Um die die i18n Funktionalität zu verwenden, muss die Komponente die *I18nBehav
       }
     }
     ...
-
+```
 Aufgerufen wird die Übersetzung durch die "t" Methode. Dies kann in JavaScript oder über das Polymer Binding in HTML erfolgen.
 
 ### Verwendung in HTML
 Im `<template>` Element kann i18n an beliebiger Stelle verwendet werden. Hierzu muss die 't' Methode über das Polymer Databinding System aufgerufen werden:
-
+```html
     ... 
     <template>
       ...
@@ -135,7 +135,7 @@ Im `<template>` Element kann i18n an beliebiger Stelle verwendet werden. Hierzu 
       ...
     </template>
     ...
- 
+``` 
 Der Aufruf wird immer in eckige Klammern gesetzt. Als Parameter wird der in der Datei "Locales" hinterlegte Schlüssel übergeben. Der Kontextpfad wird durch die I18n Behavior über die Properties `_domain` und `_entity` (siehe oben) ergänzt. 
 
 Komplexe Übersetzungen mit Platzhaltern sind in HTML nicht möglich, da sich die Bindings nicht schachteln lassen. Wenn man Texte definieren will, die zur Laufzeit mit Werten befüllt werden (z.B. "Wärter %{firstname} %{lastname} (ID: %{id})" wird zu "Wärter Hans Wurst (ID: 4711)"), dann muss man aus dem HTML Code eine entsprechende JavaScript Funktion aufrufen.
@@ -148,7 +148,7 @@ Durch das Mixin ist die oben verwendete 't' Methode natürlich auch in JavaScrip
     ...
 
 Deutlich mächtiger ist allerdings die Möglichkeit komplexe Ersetzungen in einem Satz vornehmen zu können. So kann beispielsweise folgendes key/value Paar (hier deutsch) `"relation_list": "Wärter für das Gehege ist %{firstname} %{lastname} mit der ID %{id}."` durch folgenden Befehl internationalisiert werden:
-
+```javascript
     ...
     _format(index) {
       var name = 'data.' + this._entity + 's';
@@ -157,5 +157,5 @@ Deutlich mächtiger ist allerdings die Möglichkeit komplexe Ersetzungen in eine
       return this.t('relation_list', {id: item.id, firstname: item.firstname, lastname: item.lastname});
      } 
     ...
-
+```
 Ergebnis der Internationalisierung wäre folgender Satz: `Wärter für das Gehege ist Bernd Brot mit der ID 47112.`. Solche mehrfach Ersetzungen in einem Satz sind nur in JavaScript möglich, da sich die Bindings in HTML nicht schachteln lassen.    
