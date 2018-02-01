@@ -20,6 +20,6 @@ Ein 'create' Formular hat immer das Namensmuster `[domain]-[entity]-create-form`
 <animad-enclosure-create-form save-url="http://myhost/enclosures">
       </animad-enclosure-create-form>  
 ```
-Das Attribut `save-url` nimmt dabei die Adresse auf
+
 
 
