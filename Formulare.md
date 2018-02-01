@@ -9,4 +9,17 @@ Auf einer Metaebene können folgende Feststellungen getroffen werden:
 * Jedes 'update-form' hat eine Quelle (die zu modifizierenden Daten müssen ja initial geladen werden) und eine Senke.
 * Jedes 'read-form' hat eine Quelle (die zu lesende Daten müssen ja initial geladen werden) und eine Senke. 
 
-Es ist unschwer zu erkennen, dass 'read' und 'update' Formulare auf dieser Ebene identisch sind, dich aber von einem 'create# Formular fundamental unterscheiden. Deshalb werden in der Anwendung nicht drei unterschiedliche Komponenten zur Verfügung gestellt, sondern nur zwei. 'read' und 'update' Formulare werden in einer Komponenten zusammen gefasst. 
+Es ist unschwer zu erkennen, dass 'read' und 'update' Formulare auf dieser Ebene identisch sind, dich aber von einem 'create' Formular fundamental unterscheiden. Deshalb werden in der Anwendung nicht drei unterschiedliche Komponenten zur Verfügung gestellt, sondern nur zwei. 'read' und 'update' Formulare werden in einer Komponenten zusammen gefasst.
+
+# 'Create' Formular
+Ein 'create' Formular hat immer das Namensmuster `[domain]-[entity]-create-form`. Ein Formular für die Entität 'enclosure', der Domäne 'animad' hat also den Namen `animad-enclosure-create-form`. Die 'create' Formular Komponente kann also (in der einfachsten Form) wie folgt verwendet werden:
+```html
+...
+<link rel="import" href="animad-enclosure/animad-enclosure-create-form.html">
+...
+<animad-enclosure-create-form save-url="http://myhost/enclosures">
+      </animad-enclosure-create-form>  
+```
+Das Attribut `save-url` nimmt dabei die Adresse auf
+
+
